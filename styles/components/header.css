@@ -1,0 +1,30 @@
+/* Componente: header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:color-mix(in srgb,var(--hdr) 84%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,var(--blue),var(--green));transform-origin:0 50%;transform:scaleX(var(--p,0));pointer-events:none}
+.bar{display:flex;align-items:center;gap:14px;min-height:64px}
+.brand img{height:42px;width:auto;display:block}
+.brand .d,.fund-sw .d{display:none}
+header{transition:box-shadow .2s}header.scrolled{box-shadow:0 6px 24px rgba(20,53,103,.12)}
+
+/* Financiado por, junto al logo */
+.brand{flex:none}
+.funded{display:flex;flex-direction:column;gap:3px;padding-left:16px;margin-left:2px;border-left:1px solid var(--line);flex:none}
+.funded-t{font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);line-height:1}
+.fund-sw{display:inline-flex;align-items:center;gap:10px}
+.fund-sw img{width:auto}
+.fund-sw .f-usa{height:22px;border-radius:2px}
+.fund-sw .f-ins{height:32px}
+.langs{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.langs button{min-width:38px;min-height:42px;padding:0 8px;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.8rem;font-weight:800;letter-spacing:.04em;cursor:pointer;transition:background .2s,color .2s}
+.langs button:hover{background:var(--soft);color:var(--head)}
+.langs button[aria-pressed="true"]{background:var(--btn);color:#fff}
+@media (max-width:1180px){.bar{gap:10px}nav a{padding:8px 7px}.funded{padding-left:12px}}
+@media (max-width:1060px){.funded-t{display:none}}
+@media (max-width:640px){
+  .bar{flex-wrap:wrap;row-gap:0;padding-top:0}
+  .brand{margin-right:auto}
+  .funded{order:9;flex-basis:100%;flex-direction:row;align-items:center;justify-content:center;gap:10px;border-left:0;border-top:1px solid var(--line);padding:6px 0 7px;margin:0}
+  .funded-t{display:block}
+  .fund-sw .f-usa{height:16px}.fund-sw .f-ins{height:22px}
+  .bar{min-height:0}.brand{padding:8px 0}
+}

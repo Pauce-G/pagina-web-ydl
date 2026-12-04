@@ -1,0 +1,10 @@
+/* Componente: pie de página */
+footer{position:relative;background:var(--foot);color:#dbe6f5;margin-top:clamp(24px,4vw,56px);padding:calc(48px + clamp(34px,5.2vw,74px)) 0 calc(28px + env(safe-area-inset-bottom,0px))}footer a{color:#fff}
+footer .torn{top:-1px;bottom:auto;transform:scaleY(-1)}
+footer .torn i:first-child{--fiber:rgba(255,255,255,.2)}
+.ft{display:grid;gap:32px;grid-template-columns:1.2fr 1fr 1.2fr;align-items:start}
+.ft h2{color:#fff;font-size:1rem;margin:0 0 12px}.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.ft p{margin:0 0 6px}
+.ft .fl{height:48px;width:auto;margin-bottom:12px}.ft .fund{height:56px;width:auto;border-radius:8px}
+@media (max-width:760px){.ft{grid-template-columns:1fr}}
+
+.ft .fund-row{display:flex;align-items:center;gap:16px;margin:0}.ft .fund-row .fund{height:44px;border-radius:3px}.ft .fund-row .fund:first-child{height:34px}

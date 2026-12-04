@@ -1,0 +1,2 @@
+import { raw } from '../utils/dom.js';
+export const fundedLogos = () => raw('<span class="fund-sw big"><img class="f-usa" src="assets/img/funded-usa.png" alt="Embajada de los Estados Unidos de América" width="360" height="190" loading="lazy"><img class="l f-ins" src="assets/img/funded-inspira.png" alt="Inspira Alumni Bolivia" width="480" height="285" loading="lazy"><img class="d f-ins" src="assets/img/funded-inspira-white.png" alt="" width="480" height="276" loading="lazy"></span>');

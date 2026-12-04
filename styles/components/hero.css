@@ -1,0 +1,117 @@
+.hero,.page-hero{position:relative;overflow:hidden;isolation:isolate;color:#fff;background:linear-gradient(135deg,#143567 0%,#0f4a6e 60%,#0f6a63 100%)}
+h1:focus{outline:none}
+
+/* Malla de color */
+.orbs{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.orbs i{position:absolute;border-radius:50%;filter:blur(64px);will-change:transform}
+.orbs i:nth-child(1){width:min(46vw,640px);aspect-ratio:1;left:-12%;top:-34%;background:#1f86b8;opacity:.55}
+.orbs i:nth-child(2){width:min(40vw,560px);aspect-ratio:1;right:-8%;bottom:-30%;background:#25a47d;opacity:.6}
+.orbs i:nth-child(3){width:min(26vw,360px);aspect-ratio:1;left:42%;top:24%;background:#2c52a8;opacity:.5}
+/* Grano de papel: textura estática, sin costo de animación */
+.hero::after,.page-hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.14;mix-blend-mode:overlay;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* Borde de papel rasgado: dos capas con formas distintas */
+.torn{position:absolute;left:0;right:0;bottom:-1px;height:clamp(34px,5.2vw,74px);z-index:3;pointer-events:none}
+.torn i{position:absolute;inset:0}
+.torn i:first-child{background:var(--fiber);transform:translateY(-7px);-webkit-mask:url("../../assets/img/torn-b.svg") 0 100%/100% 100% no-repeat;mask:url("../../assets/img/torn-b.svg") 0 100%/100% 100% no-repeat}
+.torn i:last-child{background:var(--bg);-webkit-mask:url("../../assets/img/torn-a.svg") 0 100%/100% 100% no-repeat;mask:url("../../assets/img/torn-a.svg") 0 100%/100% 100% no-repeat}
+
+/*  Hero de Inicio  */
+.hero{display:flex;align-items:center;min-height:min(92svh,860px);padding:clamp(40px,7vw,92px) 0 clamp(128px,14vw,190px)}
+.hero>.wrap{width:100%}
+.hero-grid{display:grid;gap:clamp(32px,5vw,72px);align-items:center;grid-template-columns:1.08fr .92fr}
+.hero .eyebrow{color:#c3ecdd;padding:6px 16px 6px 12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);margin-bottom:22px}
+.hero h1{color:#fff;font-weight:800;font-size:clamp(2.7rem,6.2vw,5.3rem);line-height:.98;letter-spacing:-.04em;max-width:none;margin:0 0 .42em}
+.hero h1 .ln{display:block;overflow:hidden;padding:.04em 0 .1em;margin-bottom:-.1em}
+.hero h1 .ln>span{display:block}
+.hero-lead{color:#dbe6f5;max-width:50ch;font-size:clamp(1.02rem,1.4vw,1.18rem);line-height:1.6;margin-bottom:1.8em}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-actions .btn{min-height:50px;padding:12px 26px}
+
+/*  Visual del hero */
+.hero-visual{position:relative;width:100%;max-width:540px;aspect-ratio:1/1.02;margin-inline:auto}
+.hv-back,.hv-photo{position:absolute}
+.hv-back{left:16%;top:10%;width:80%;height:84%;background:var(--green);border-radius:46% 54% 42% 58%/55% 45% 55% 45%;opacity:.92}
+.hv-photo{left:0;top:0;width:85%;height:89%;overflow:hidden;background:#143567;border-radius:58% 42% 55% 45%/48% 56% 44% 52%;box-shadow:0 30px 70px rgba(4,16,40,.45)}
+.hv-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:46% 36%;filter:contrast(1.1) saturate(.82);transform:scale(1.04)}
+.hv-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(20,53,103,.38),rgba(37,164,125,.3));mix-blend-mode:soft-light;pointer-events:none}
+.arcs{position:absolute;inset:-7%;width:114%;height:114%;pointer-events:none;overflow:visible}
+.arc{fill:none;stroke-linecap:round;transform-box:fill-box;transform-origin:center}
+.arc.a1{stroke:#34d3a0;stroke-width:3.5;stroke-dasharray:58 42}
+.arc.a2{stroke:rgba(255,255,255,.6);stroke-width:1.6;stroke-dasharray:34 66}
+.arc.a3{stroke:#8fd3bc;stroke-width:2.2;stroke-dasharray:16 84}
+
+.bubble{position:absolute;display:inline-flex;align-items:center;gap:9px;padding:11px 20px 11px 15px;background:#fff;color:#143567;font-weight:700;font-size:clamp(.85rem,1.3vw,1rem);line-height:1;border-radius:22px 22px 22px 4px;box-shadow:0 16px 36px rgba(4,16,40,.32);white-space:nowrap}
+.bubble::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--green)}
+.bubble.b1{right:-2%;top:8%}
+.bubble.b2{right:-6%;top:47%;border-radius:22px 22px 4px 22px}
+.bubble.b3{left:10%;bottom:1%}
+
+/*  Cabecera de páginas internas  */
+.page-hero{padding:clamp(48px,7vw,84px) 0 clamp(96px,11vw,140px)}
+.page-hero>img.ph-img,.page-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.26;mix-blend-mode:luminosity}
+.page-hero .wrap{position:relative}
+.page-hero h1{color:#fff;max-width:20ch;margin-bottom:.4em;font-size:clamp(2.2rem,5.4vw,3.9rem);line-height:1.03;letter-spacing:-.035em}
+.page-hero .lead{color:#dbe6f5}
+.page-hero .eyebrow{color:#8fd3bc}
+
+/*  Movimiento  */
+@media (prefers-reduced-motion:no-preference){
+  .orbs i:nth-child(1){animation:drift-a 24s ease-in-out infinite alternate}
+  .orbs i:nth-child(2){animation:drift-b 28s ease-in-out infinite alternate}
+  .orbs i:nth-child(3){animation:drift-c 20s ease-in-out infinite alternate}
+  .hero .orbs{translate:0 calc(var(--sy,0)*40px)}
+
+  /* Una sola secuencia de entrada, orquestada */
+  .hero h1 .ln>span{animation:rise .95s cubic-bezier(.2,.8,.2,1) both}
+  .hero h1 .ln:nth-child(1)>span{animation-delay:.10s}
+  .hero h1 .ln:nth-child(2)>span{animation-delay:.18s}
+  .hero h1 .ln:nth-child(3)>span{animation-delay:.26s}
+  .hero h1 .ln:nth-child(4)>span{animation-delay:.34s}
+  .hero .eyebrow{animation:fade .8s .05s both}
+  .hero-lead{animation:fade .9s .6s both}
+  .hero-actions{animation:fade .9s .75s both}
+
+  .hv-back{animation:blob-in 1.1s .15s cubic-bezier(.2,.8,.2,1) both,morph-b 15s 1.3s ease-in-out infinite}
+  .hv-photo{animation:blob-in 1.1s .3s cubic-bezier(.2,.8,.2,1) both,morph-a 13s 1.4s ease-in-out infinite}
+  .hv-photo img{animation:settle 2.2s .3s cubic-bezier(.2,.8,.2,1) both}
+  .arc.a1{animation:arc-in 1.8s .7s cubic-bezier(.2,.7,.2,1) both,spin 46s linear infinite}
+  .arc.a2{animation:arc-in 1.8s .9s cubic-bezier(.2,.7,.2,1) both,spin-rev 62s linear infinite}
+  .arc.a3{animation:arc-in 1.8s 1.1s cubic-bezier(.2,.7,.2,1) both,spin 34s linear infinite}
+  .bubble{animation:pop .7s var(--d) cubic-bezier(.3,1.5,.5,1) both,bob 7s calc(var(--d) + .8s) ease-in-out infinite}
+  .bubble.b1{--d:1.05s}.bubble.b2{--d:1.2s;animation-name:pop,bob2}.bubble.b3{--d:1.35s}
+
+  /* Paralaje suave con el cursor (valores --mx/--my los pone motion.js) */
+  .hv-photo{translate:calc(var(--mx,0)*-12px) calc(var(--my,0)*-9px)}
+  .hv-back{translate:calc(var(--mx,0)*16px) calc(var(--my,0)*12px)}
+  .arcs{translate:calc(var(--mx,0)*-6px) calc(var(--my,0)*-5px)}
+  .bubble.b1{translate:calc(var(--mx,0)*26px) calc(var(--my,0)*20px)}
+  .bubble.b2{translate:calc(var(--mx,0)*34px) calc(var(--my,0)*-14px)}
+  .bubble.b3{translate:calc(var(--mx,0)*-22px) calc(var(--my,0)*24px)}
+  .hero-visual{translate:0 calc(var(--sy,0)*-46px)}
+
+  @keyframes rise{from{transform:translateY(112%)}}
+  @keyframes fade{from{opacity:0;transform:translateY(14px)}}
+  @keyframes blob-in{from{opacity:0;transform:scale(.72) rotate(-6deg)}}
+  @keyframes settle{from{transform:scale(1.3)}}
+  @keyframes arc-in{from{stroke-dasharray:0 100;opacity:0}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes spin-rev{to{transform:rotate(-360deg)}}
+  @keyframes pop{from{opacity:0;transform:scale(.55) translateY(14px)}}
+  @keyframes bob{50%{transform:translateY(-9px)}}
+  @keyframes bob2{50%{transform:translateY(8px)}}
+  @keyframes morph-a{0%,100%{border-radius:58% 42% 55% 45%/48% 56% 44% 52%}33%{border-radius:44% 56% 42% 58%/58% 44% 56% 42%}66%{border-radius:52% 48% 62% 38%/42% 58% 46% 54%}}
+  @keyframes morph-b{0%,100%{border-radius:46% 54% 42% 58%/55% 45% 55% 45%}50%{border-radius:60% 40% 55% 45%/44% 58% 42% 56%}}
+  @keyframes drift-a{to{transform:translate(14vw,12vh) scale(1.18)}}
+  @keyframes drift-b{to{transform:translate(-12vw,-14vh) scale(1.12)}}
+  @keyframes drift-c{to{transform:translate(-10vw,9vh) scale(.82)}}
+}
+
+@media (max-width:860px){
+  .hero{min-height:0;padding:32px 0 128px}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{max-width:400px;margin-top:8px}
+  .bubble.b1{right:0}.bubble.b2{right:-2%}
+  .orbs i{filter:blur(46px)}
+}
+

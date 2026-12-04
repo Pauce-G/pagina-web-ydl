@@ -1,0 +1,15 @@
+/* Componente: buttons. Al pasar el cursor, una "ola" sube desde abajo y rellena el botón. */
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 22px;border-radius:999px;background:var(--btn);color:#fff;font-weight:700;text-decoration:none;border:2px solid var(--btn);cursor:pointer;font:inherit;font-weight:700;--sweep:rgba(255,255,255,.2);transition:transform .2s ease,box-shadow .25s ease,color .3s ease,border-color .3s ease}
+.btn::before{content:"";position:absolute;inset:-2px;z-index:-1;background:var(--sweep);transform:translateY(102%);border-radius:50% 50% 0 0/70% 70% 0 0;transition:transform .45s cubic-bezier(.3,.8,.2,1),border-radius .45s ease}
+.btn:hover::before,.btn:focus-visible::before{transform:translateY(0);border-radius:0}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--head);border-color:var(--head);--sweep:var(--head)}
+.btn.ghost:hover{color:var(--bg)}
+.btn.light{background:#fff;color:var(--blue);border-color:#fff;--sweep:#8fd3bc}
+.btn.ghost.on-dark{color:#fff;border-color:rgba(255,255,255,.72);--sweep:#fff}
+.btn.ghost.on-dark:hover{color:#143567;border-color:#fff}
+.btn[aria-disabled="true"]{opacity:.7;cursor:not-allowed}
+.btn[aria-disabled="true"]::before{display:none}
+.icon{min-width:44px;min-height:44px;padding:0;background:transparent;border:1px solid var(--line);border-radius:10px;color:var(--text);cursor:pointer;font-size:1.1rem;transition:background .2s,border-color .2s}
+.icon:hover{background:var(--soft);border-color:var(--green)}
+@media (prefers-reduced-motion:reduce){.btn,.btn::before{transition:none}}

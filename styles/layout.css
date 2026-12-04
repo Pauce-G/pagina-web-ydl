@@ -1,0 +1,11 @@
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section.view{padding:0 0 64px}
+section.view[hidden]{display:none}
+.sub{padding-top:56px;padding-bottom:80px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.sec{padding-top:clamp(56px,8vw,104px)}
+.sec-head{max-width:62ch;margin-bottom:28px}.sec-head h2{margin-bottom:.3em}
+#convocatorias{scroll-margin-top:84px}

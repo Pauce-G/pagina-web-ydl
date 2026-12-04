@@ -1,0 +1,16 @@
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Switzer",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--hdr)}
+h1,h2,h3{color:var(--head);line-height:1.12;margin:0 0 .5em;letter-spacing:-.02em;font-weight:800}
+h3{font-weight:700}
+h1{font-size:clamp(2.1rem,5vw,3.4rem);letter-spacing:-.03em}
+h2{font-size:clamp(1.6rem,3.4vw,2.35rem)}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{scroll-behavior:auto}}
+body{font-feature-settings:"kern","liga"}
+::selection{background:var(--green);color:#06231a}
+h3{font-size:1.1rem}
+a{color:var(--gt)}
+img{max-width:100%;height:auto}

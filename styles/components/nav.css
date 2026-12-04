@@ -1,0 +1,7 @@
+nav{margin-left:auto}
+nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:8px 10px;border-radius:8px;color:var(--text);text-decoration:none;font-size:.92rem;font-weight:600}
+nav a:hover{background:var(--soft)}
+nav a[aria-current="page"]{color:var(--gt);background:var(--mint)}
+#menu{display:none}
+@media (max-width:1080px){#menu{display:inline-block}nav{position:absolute;left:0;right:0;top:100%;background:var(--hdr);border-bottom:1px solid var(--line);display:none;margin:0}nav.open{display:block}nav ul{flex-direction:column;padding:10px 20px}nav a{padding:12px}.bar .btn.post{display:none}}

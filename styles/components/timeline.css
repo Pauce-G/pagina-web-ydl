@@ -1,0 +1,4 @@
+.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:3px solid var(--green)}
+.tl li{position:relative;padding:0 0 18px 18px}
+.tl li::before{content:"";position:absolute;left:-31px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--green);border:3px solid var(--bg)}
+.tl b{color:var(--head)}
