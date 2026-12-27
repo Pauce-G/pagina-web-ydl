@@ -8,7 +8,7 @@ import { CONVOCATORIAS } from '../data/convocatorias.js';
 export const title = 'Programas y convocatorias';
 const item = (r) => (r.url ? html`<a href="${r.url}" target="_blank" rel="noopener">${r.texto}</a>` : r);
 const lista = (l) => l.length ? html`<ul class="ck">${l.map((r) => html`<li>${item(r)}</li>`)}</ul>` : html`<p class="note">Se publicarán con las bases.</p>`;
-const hito = (t) => t.replace(/^(Dialogue Lab \d).*$/, '$1');
+const hito = (t) => t.replace(/^(Laboratorio de diálogo \d).*$/, '$1');
 const conv = (c) => html`<div class="conv-block">${bento([
   convTile(c, 0, true),
   textTile({ cls: 's5', variante: 'line', eyebrow: 'Requisitos', titulo: 'Qué necesitas', extra: lista(c.requisitos) }),
@@ -23,7 +23,7 @@ export const render = () => html`${pageHero({ eyebrow: 'Programas y actividades'
   ${bento(RECORRIDO.map(pasoTile), 'compact')}
 </section>
 <section class="sec" aria-labelledby="t-labs">
-  ${secHead({ id: 't-labs', eyebrow: 'Formación', titulo: 'Los 3 Dialogue Labs' })}
+  ${secHead({ id: 't-labs', eyebrow: 'Formación', titulo: 'Los 3 laboratorios de diálogo' })}
   ${bento(LABS.map((l, i) => labTile(l, i, 's4')))}
 </section>
 <section class="sec" aria-labelledby="t-cal">
@@ -37,7 +37,7 @@ export const render = () => html`${pageHero({ eyebrow: 'Programas y actividades'
 ${marquee(FORMATOS, 'Formatos de acción comunitaria')}
 <div class="wrap sub-end">
 <section class="sec" id="convocatorias" aria-labelledby="t-conv">
-  ${secHead({ id: 't-conv', eyebrow: 'Convocatorias', titulo: 'Participa en YDL Bolivia', lead: 'Revisa fechas, requisitos y bases. Postular es simple: te llevamos al formulario oficial.' })}
+  ${secHead({ id: 't-conv', eyebrow: 'Convocatorias', titulo: 'Participa en YDL Bolivia', lead: 'La convocatoria 2026–2027 ya cerró. Aquí quedan las bases como referencia para la próxima apertura.' })}
   ${CONVOCATORIAS.map(conv)}
 </section>
 </div>`;

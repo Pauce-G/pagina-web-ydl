@@ -1,4 +1,5 @@
 import { $, $$ } from './utils/dom.js';
+import { CONVOCATORIAS } from './data/convocatorias.js';
 import { initTheme } from './modules/theme.js';
 import { initLang, setLang, lang, traducir, t } from './modules/lang.js';
 import { initNav } from './modules/nav.js';
@@ -9,6 +10,8 @@ import { initMotion, initScroll } from './modules/motion.js';
 initLang();
 initTheme($('#theme'));
 const nav = initNav({ list: $('#navlist'), nav: $('#nav'), btn: $('#menu') });
+// El botón de la cabecera dice "Postular" solo cuando hay una convocatoria abierta.
+if (!CONVOCATORIAS.some((c) => c.estado === 'abierta')) $('header .post').textContent = 'Convocatoria';
 const fijo = [$('header'), $('footer'), $('.skip')];
 const aplicarIdioma = () => {
   fijo.forEach(traducir);
@@ -24,11 +27,12 @@ $$('#langs [data-l]').forEach((b) => b.addEventListener('click', async () => {
   aplicarIdioma();
   await refrescar();
 }));
-initRouter({ app: $('#app'), onChange: (id) => { nav.cerrar(); nav.marcar(id); initMotion($('#app')); initVideo($('#app')); } });
+initRouter({ app: $('#app'), onChange: (id) => { nav.cerrar(); nav.marcar(['equipo', 'aliados'].includes(id) ? 'nosotros' : id); initMotion($('#app')); initVideo($('#app')); } });
 initScroll();
 
 $('.skip').addEventListener('click', (e) => { e.preventDefault(); $('#app').focus(); });
 
 
 const cab = $('header');
+new ResizeObserver(() => document.documentElement.style.setProperty('--cab', cab.offsetHeight + 'px')).observe(cab);
 addEventListener('scroll', () => cab.classList.toggle('scrolled', scrollY > 8), { passive: true });

@@ -3,3 +3,4 @@
 .social-btn svg{width:30px;height:30px}.social-btn small{font-weight:600;color:var(--muted);font-size:.75rem}
 a.social-btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(20,53,103,.14)}.social-btn.off{opacity:.8}
 @media (prefers-reduced-motion:reduce){.social-btn{transition:none}a.social-btn:hover{transform:none}}
+/* Solo iconos: el nombre queda oculto a la vista, pero lo leen los lectores de pantalla */

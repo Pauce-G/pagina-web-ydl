@@ -1,6 +1,6 @@
 export const INDICADORES = [
   {
-    "valor": "75",
+    "valor": "90",
     "etiqueta": "jóvenes formados"
   },
   {
@@ -18,7 +18,7 @@ export const INDICADORES = [
 ];
 export const EMBUDO = [
   {
-    "texto": "75 jóvenes formados",
+    "texto": "90 jóvenes formados",
     "ancho": 100
   },
   {

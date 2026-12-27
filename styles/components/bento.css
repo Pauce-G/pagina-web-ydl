@@ -171,7 +171,7 @@ form.bt h3{font-size:1.6rem}
 .bt.row .bt-actions{margin:0;padding:0}
 .bt.blue .ck li{color:#fff}.bt.blue ul.ck li::before{border-color:#8fd3bc}
 .bt.photo:not(:has(h3)){min-height:260px}
-.sub.flush{padding-bottom:0}.sub-end{padding-bottom:80px}
+.sub.flush{padding-bottom:0}.sub-end{padding-bottom:32px}
 .sedes{margin-top:4px}
 
 /* Legibilidad en ambos temas */

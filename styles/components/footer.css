@@ -1,5 +1,5 @@
 /* Componente: pie de página */
-footer{position:relative;background:var(--foot);color:#dbe6f5;margin-top:clamp(24px,4vw,56px);padding:calc(48px + clamp(34px,5.2vw,74px)) 0 calc(28px + env(safe-area-inset-bottom,0px))}footer a{color:#fff}
+footer{position:relative;background:var(--foot);color:#dbe6f5;margin-top:clamp(12px,2vw,24px);padding:calc(48px + clamp(34px,5.2vw,74px)) 0 calc(28px + env(safe-area-inset-bottom,0px))}footer a{color:#fff}
 footer .torn{top:-1px;bottom:auto;transform:scaleY(-1)}
 footer .torn i:first-child{--fiber:rgba(255,255,255,.2)}
 .ft{display:grid;gap:32px;grid-template-columns:1.2fr 1fr 1.2fr;align-items:start}

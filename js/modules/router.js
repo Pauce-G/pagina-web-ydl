@@ -1,7 +1,7 @@
 import { SITE } from '../data/site.js';
 import { t, traducir } from './lang.js';
 
-const VISTAS = [...SITE.menu.map((m) => m.id), 'privacidad', 'no-encontrada'];
+const VISTAS = [...SITE.menu.map((m) => m.id), 'equipo', 'aliados', 'privacidad', 'no-encontrada'];
 const ALIAS = { convocatorias: 'programas', resultados: 'impacto' };
 const vistas = Object.fromEntries(VISTAS.map((v) => [v, () => import(`../views/${v}.js`)]));
 let refrescarVista = async () => {};

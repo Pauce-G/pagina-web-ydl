@@ -1,17 +1,17 @@
 export const LABS = [
   {
-    "codigo": "Lab 01",
-    "titulo": "Public Diplomacy & Shared Values",
+    "codigo": "Laboratorio 01",
+    "titulo": "Diplomacia pública y valores compartidos",
     "descripcion": "Diplomacia pública, cooperación y valores democráticos compartidos con EE. UU."
   },
   {
-    "codigo": "Lab 02",
-    "titulo": "Democratic Leadership & Freedom 250",
+    "codigo": "Laboratorio 02",
+    "titulo": "Liderazgo democrático y Freedom 250",
     "descripcion": "Liderazgo, libertad de expresión, participación ciudadana y convivencia democrática."
   },
   {
-    "codigo": "Lab 03",
-    "titulo": "Media Literacy & Digital Ethics",
+    "codigo": "Laboratorio 03",
+    "titulo": "Alfabetización mediática y ética digital",
     "descripcion": "Desinformación, pensamiento crítico, narrativas digitales y uso responsable de la IA."
   }
 ];
@@ -30,7 +30,7 @@ export const RECORRIDO = [
   },
   {
     "titulo": "Multiplicar",
-    "texto": "Alumni Network y alcance a 1.500+ personas."
+    "texto": "Red de egresados y alcance a 1.500+ personas."
   }
 ];
 export const CALENDARIO = [
@@ -40,15 +40,15 @@ export const CALENDARIO = [
   },
   {
     "fecha": "Feb 2027",
-    "hito": "Dialogue Lab 1 – Public Diplomacy & Shared Values"
+    "hito": "Laboratorio de diálogo 1 – Diplomacia pública y valores compartidos"
   },
   {
     "fecha": "Mar 2027",
-    "hito": "Dialogue Lab 2 – Democratic Leadership & Freedom 250"
+    "hito": "Laboratorio de diálogo 2 – Liderazgo democrático y Freedom 250"
   },
   {
     "fecha": "Abr 2027",
-    "hito": "Dialogue Lab 3 – Media Literacy & Digital Ethics"
+    "hito": "Laboratorio de diálogo 3 – Alfabetización mediática y ética digital"
   },
   {
     "fecha": "May 2027",
@@ -60,7 +60,7 @@ export const CALENDARIO = [
   },
   {
     "fecha": "Ago 2027",
-    "hito": "Graduación y lanzamiento de la YDL Alumni Network"
+    "hito": "Graduación y lanzamiento de la YDL Red de egresados"
   }
 ];
 export const FORMATOS = [

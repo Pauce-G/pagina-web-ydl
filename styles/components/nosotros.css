@@ -1,0 +1,32 @@
+/* Componente: Nosotros, Equipo y Aliados (bento con movimiento orgánico) */
+.n-nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:16px}
+.n-nav button{flex:none;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--head);font:600 14px/1 inherit;cursor:pointer}
+.n-nav button:hover,.n-nav [aria-pressed="true"]{border-color:var(--btn);background:var(--mint)}
+.og .sec{scroll-margin-top:calc(var(--cab,96px) - 16px)}
+.og-wait{opacity:0}
+.og-quote{margin-top:auto!important;font-size:1.25rem;font-weight:700;color:#fff!important}
+.og-list{margin:0;padding-left:20px;display:grid;gap:12px}
+.og-person{align-items:center;text-align:center}
+.og-face{width:144px;height:144px;flex:none;display:grid;place-items:center;object-fit:cover;background:var(--mint);color:var(--gt);font-size:2rem;font-weight:800;border-radius:20px}
+.mint .og-face{background:var(--surface)}
+.og-more{margin-top:auto;font-weight:700;text-decoration:underline}
+.og-center{text-align:center;margin:24px 0}
+.og-logo{background:#fff;border-radius:20px;padding:24px;display:grid;place-items:center}
+.og-logo img{height:120px;width:auto;object-fit:contain}
+.og .bt.blue::before,.og .bt.green::before{animation:og-deriva 8s ease-in-out infinite alternate}
+@keyframes og-deriva{to{translate:-40% -30%;scale:1.3}}
+@media (max-width:560px){.og .og-person.s3{grid-column:span 6}}
+@media (prefers-reduced-motion:reduce){.og .bt::before{animation:none!important}}
+.og-award{flex-direction:row;align-items:center;gap:32px;color:var(--gt)}
+.og-award svg{width:88px;flex:none}
+.og-award div{border-left:2px solid var(--green);padding-left:32px}
+.og-award .og-kicker{color:var(--gt);font-weight:700}
+.og-award .og-year{color:var(--gt);font-size:clamp(2rem,4vw,3rem);font-weight:800;line-height:1.1;margin-top:8px}
+@media (max-width:560px){.og-award{gap:16px}.og-award svg{width:48px}.og-award div{padding-left:16px}}
+.metas{position:relative;z-index:4;text-align:center;margin-top:32px}.metas h2{color:#fff;margin:0}.metas p{color:#dbe6f5;margin:0}
+@media (min-width:961px){.og .slimgrid .slim.s6{grid-column:span 6}.og .slimgrid .slim.s12{grid-column:1/-1}}
+.hero-grid .metas{grid-column:1/-1;margin-top:0}
+.bt.redes-inicio{min-height:0}
+@media (min-width:861px){.bt.redes-inicio .social{grid-template-columns:repeat(5,1fr)}}
+
+.og-area{margin-top:24px}.og-area-t{margin:0 0 12px;color:var(--head)}

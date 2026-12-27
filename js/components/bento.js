@@ -32,8 +32,10 @@ export const convTile = (c, mas = 0, detalle = false) => c
     <span class="tag">${ESTADO[c.estado]}</span><h3>${c.titulo}</h3><p>${c.resumen}</p>
     ${detalle
       ? html`<dl class="dates">${Object.entries(c.fechas).map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>`
-      : html`<p class="deadline">${svg('clock')}<span>Postula hasta el</span> <b>${c.fechas.cierre}</b></p>`}
-    <div class="bt-actions">${boton({ href: c.urlPostulacion, texto: 'Postular' })}${detalle ? boton({ href: c.urlBases, texto: 'Ver convocatoria', ghost: true, oscuro: true }) : html`<a class="btn ghost on-dark" href="#convocatorias">Ver requisitos</a>`}${mas ? html`<a class="more" href="#convocatorias">+${mas} ${mas === 1 ? 'convocatoria más' : 'convocatorias más'}</a>` : ''}</div></article>`
+      : c.estado === 'cerrada'
+        ? html`<p class="deadline">${svg('clock')}<span>Las postulaciones están cerradas</span></p>`
+        : html`<p class="deadline">${svg('clock')}<span>Postula hasta el</span> <b>${c.fechas.cierre}</b></p>`}
+    <div class="bt-actions">${c.estado === 'abierta' ? boton({ href: c.urlPostulacion, texto: 'Postular' }) : ''}${detalle ? boton({ href: c.urlBases, texto: 'Ver convocatoria', ghost: true, oscuro: true }) : html`<a class="btn ghost on-dark" href="#convocatorias">Ver detalles</a>`}${mas ? html`<a class="more" href="#convocatorias">+${mas} ${mas === 1 ? 'convocatoria más' : 'convocatorias más'}</a>` : ''}</div></article>`
   : html`<article class="bt blue conv s7 r2"><h3>Nuevas convocatorias</h3><p>Las publicaremos aquí.</p></article>`;
 
 export const incluyeTile = (i, cls = 's4') => html`<article class="bt mint ${cls}">${icono(i.icono)}<h3>${i.titulo}</h3><p>${i.texto}</p></article>`;
@@ -70,20 +72,20 @@ export const direccionTile = (lista, cls = 's8') => html`<article class="bt blue
 export const areaTile = (a, cls = 's4') => html`<article class="bt ${a.variante} area ${cls}"><span class="tag o">Área</span><h3>${a.nombre}</h3><p>${a.objetivo}</p>
   <ul class="cargos"><li class="jefe">${a.jefe}</li>${a.cargos.map((c) => html`<li>${c}</li>`)}</ul></article>`;
 
-export const followTile = (cls = 's3') => html`<div class="bt mint ${cls}"><h3>Síguenos</h3><p>El día a día de los Labs y las novedades de la convocatoria.</p>${social()}</div>`;
+export const followTile = (cls = 's3') => html`<div class="bt mint ${cls}"><h3>Síguenos</h3><p>El día a día de los laboratorios y las novedades de la convocatoria.</p>${social()}</div>`;
 
 const SEDES = { 'La Paz': ['equipo-lpz', '20% 40%'], Cochabamba: ['voluntarios-cbba', '70% 40%'], 'Santa Cruz': ['equipo-ydl', '30% 55%'] };
 export const sedeTile = (nombre, texto, cls = 's4') => { const [imagen, pos] = SEDES[nombre] ?? ['dialogo-circulo', 'center']; return photoTile({ cls: `${cls} sede`, imagen, pos, eyebrow: 'Sede', titulo: nombre === 'La Paz' ? 'La Paz y El Alto' : nombre, texto, sizes: '(max-width: 960px) 100vw, 33vw' }); };
 
 export const newsTile = (n, cls = 's6') => html`<article class="bt line news-h ${cls}" data-cat="${n.categoria}">
-  <div class="flyer"><img src="assets/img/flyers/${n.flyer}.jpg" alt="${n.alt}" width="${n.flyer === 'live-fellow' ? 900 : 524}" height="${n.flyer === 'live-fellow' ? 900 : 533}" loading="lazy" decoding="async"></div>
+  ${n.flyer ? html`<div class="flyer"><img src="assets/img/flyers/${n.flyer}.jpg" alt="${n.alt}" width="${n.flyer === 'live-fellow' ? 900 : 524}" height="${n.flyer === 'live-fellow' ? 900 : 533}" loading="lazy" decoding="async"></div>` : ''}
   <div class="nh-body"><span class="tag o">${n.categoria}</span><h3>${n.titulo}</h3><p>${n.resumen}</p>
     <ul class="facts">${n.datos.map((d) => html`<li>${svg(d.icono)}<span>${d.texto}</span></li>`)}</ul>
     <div class="bt-actions">${n.acciones.map((a) => boton({ href: a.url, texto: a.texto, ghost: a.ghost }))}</div></div></article>`;
 
 export const ctaTile = (imagen = 'estudio-noche', titulo = '¿Listo para dialogar y actuar?', texto = 'Revisa los requisitos y postula cuando se abra la convocatoria.') => html`<article class="bt photo cta s12">${foto(imagen, '', { sizes: '100vw' })}<h3>${titulo}</h3><p>${texto}</p><div class="bt-actions"><a class="btn light" href="#convocatorias">Ir a convocatorias</a><a class="btn ghost on-dark" href="#contacto">Escribirnos</a></div></article>`;
 
-export const labsTeaser = (labs, cls = 's5') => html`<article class="bt blue ${cls}"><span class="tag o">Programas</span><h3>3 Dialogue Labs</h3>
+export const labsTeaser = (labs, cls = 's5') => html`<article class="bt blue ${cls}"><span class="tag o">Programas</span><h3>3 laboratorios de diálogo</h3>
   <ul class="labs-list">${labs.map((l) => html`<li><b>${l.codigo}</b><span>${l.titulo}</span></li>`)}</ul>
   <div class="bt-actions"><a class="btn light" href="#programas">Ver programas</a></div></article>`;
 

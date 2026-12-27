@@ -1,33 +1,27 @@
 export const CATEGORIAS = ['Todas', 'Noticias', 'Eventos'];
+// PARA PUBLICAR UNA NOTICIA: copia el bloque { ... }, pégalo ARRIBA de la lista y cambia los textos.
+// En el inicio aparecen las 2 primeras. 'categoria' es 'Noticias' o 'Eventos'.
+// 'flyer' es el nombre de la imagen .jpg guardada en assets/img/flyers/ (sin ".jpg"). Es opcional.
 export const NOTICIAS = [
+  {
+    id: 'convocatoria-cerrada',
+    categoria: 'Noticias',
+    titulo: 'Cerró la convocatoria Beca YDL Fellow 2026–2027',
+    resumen: 'Las postulaciones cerraron el 13 de diciembre de 2026. Gracias a quienes postularon. Anunciaremos aquí la próxima apertura.',
+    datos: [{ icono: 'clock', texto: 'Postulaciones cerradas' }],
+    acciones: [],
+  },
   {
     id: 'en-vivo-fellow',
     categoria: 'Eventos',
     flyer: 'live-fellow',
     alt: 'Afiche del En Vivo de la Beca YDL Fellow: lunes 7 de diciembre, 20:30, por Facebook',
-    titulo: 'En vivo: resuelve tus dudas sobre la Beca YDL Fellow',
-    resumen: 'Sabemos que tienen muchas preguntas sobre la Beca YDL Fellow. Te invitamos a nuestro En Vivo para conocer la convocatoria y resolver cada una de tus dudas.',
+    titulo: 'En Vivo sobre la Beca YDL Fellow',
+    resumen: 'Actividad de la convocatoria 2026–2027 para resolver dudas sobre la beca.',
     datos: [
       { icono: 'calendar', texto: 'Lunes 7 de diciembre' },
-      { icono: 'clock', texto: '20:30 (hora de Bolivia)' },
-      { icono: 'facebook', texto: 'Facebook Live' },
+      { icono: 'facebook', texto: 'Por Facebook' },
     ],
     acciones: [{ texto: 'Ver en Facebook', url: 'https://www.facebook.com/share/p/17yDPN9yph/' }],
-  },
-  {
-    id: 'convocatoria-abierta',
-    categoria: 'Noticias',
-    flyer: 'beca-fellow',
-    alt: 'Afiche de la convocatoria abierta Beca YDL Fellow, cohorte 2026–2027, modalidad híbrida',
-    titulo: 'Convocatoria Beca YDL Fellow 2026–2027 abierta',
-    resumen: 'Accede a formación gratuita, mentorías y experiencias en liderazgo, diálogo y comunicación digital responsable. Para jóvenes de 18 a 30 años que viven en La Paz, El Alto, Cochabamba o Santa Cruz.',
-    datos: [
-      { icono: 'clock', texto: 'Postula hasta el 13 de diciembre de 2026' },
-      { icono: 'pin', texto: 'Modalidad híbrida' },
-    ],
-    acciones: [
-      { texto: 'Postular', url: 'https://bit.ly/Postulaci%C3%B3nBecaYDL' },
-      { texto: 'Ver convocatoria', url: 'https://bit.ly/ConvocatoriaBecaFellowYDL', ghost: true },
-    ],
   },
 ];

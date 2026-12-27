@@ -5,7 +5,8 @@ export const CONVOCATORIAS = [
     id: 'beca-fellow-2026-2027',
     titulo: 'Beca YDL Fellow 2026–2027',
     resumen: 'Accede a formación gratuita, mentorías y experiencias en liderazgo, diálogo y comunicación digital responsable.',
-    estado: 'abierta',
+    // estado: 'abierta' (se puede postular) o 'cerrada' (se ocultan los botones de postular)
+    estado: 'cerrada',
     fechas: { cierre: '13 de diciembre de 2026', modalidad: 'Híbrida', cohorte: '2026–2027', resultados: 'Por confirmar' },
     urlPostulacion: URL_POSTULACION,
     urlBases: URL_CONVOCATORIA,
@@ -22,14 +23,13 @@ export const CONVOCATORIAS = [
     ],
     documentos: [
       { texto: 'Convocatoria oficial Beca YDL Fellow', url: URL_CONVOCATORIA },
-      { texto: 'Formulario de postulación', url: URL_POSTULACION },
     ],
     faq: [
       { pregunta: '¿Quiénes pueden postular?', respuesta: 'Jóvenes de 18 a 30 años que viven en La Paz, El Alto, Cochabamba o Santa Cruz.' },
       { pregunta: '¿Qué incluye la beca?', respuesta: 'Formación gratuita de 48 horas, mentorías con especialistas y la oportunidad de desarrollar una iniciativa comunitaria o campaña digital.' },
-      { pregunta: '¿Hasta cuándo puedo postular?', respuesta: 'Hasta el 13 de diciembre de 2026.' },
-      { pregunta: '¿Cómo se postula?', respuesta: 'Con el formulario en línea: pulsa el botón "Postular" de esta sección.' },
-      { pregunta: '¿Tengo dudas sobre la convocatoria?', respuesta: 'Conéctate a nuestro En Vivo por Facebook el lunes 7 de diciembre a las 20:30 (hora de Bolivia) o escríbenos desde Contacto.' },
+      { pregunta: '¿Hasta cuándo puedo postular?', respuesta: 'La convocatoria 2026–2027 cerró el 13 de diciembre de 2026.' },
+      { pregunta: '¿Cómo se postula?', respuesta: 'Por ahora no se reciben postulaciones. Anunciaremos la próxima apertura en esta página y en nuestras redes.' },
+      { pregunta: '¿Tengo dudas sobre la convocatoria?', respuesta: 'Escríbenos desde Contacto.' },
     ],
   },
 ];
