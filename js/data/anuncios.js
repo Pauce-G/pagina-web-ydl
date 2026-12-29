@@ -1,15 +1,13 @@
 // CARRUSEL DEL INICIO
-// PORTADA = primera diapositiva.
+// PORTADA
 export const PORTADA = {
   etiqueta: 'Edición Freedom 250',
   titulo: ['El diálogo', 'también es', 'una forma', 'de liderar'], 
   texto: 'Youth Dialogue Labs Bolivia es un espacio de formación y acción para jóvenes de 18 a 30 años en La Paz, El Alto, Cochabamba y Santa Cruz. No formamos solo participantes: formamos multiplicadores.',
 };
 
-// ANUNCIOS activo: true se muestra · false se oculta. Las imágenes van en assets/img/anuncios/ (.jpg).
-// afiche: true muestra la imagen completa y cuadrada (para publicaciones de redes), sin recortar.
-// tema: 'navidad' (cae nieve), 'etapa' (brillo verde) o '' (normal).
-// destacado y nota son opcionales.
+// ANUNCIOS activo: true se muestra, false se oculta. 
+// afiche: true muestra la imagen completa y cuadrada (para publicaciones de redes), sin recortar. tema: 'navidad' (cae nieve), 'etapa' (brillo verde) o '' (normal), destacado y nota son opcionales.
 export const ANUNCIOS = [
   {
     activo: false,
