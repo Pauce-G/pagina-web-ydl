@@ -1,6 +1,15 @@
 export const CATEGORIAS = ['Todas', 'Noticias', 'Eventos'];
 
 export const NOTICIAS = [
+    {
+    id: 'video-tiktok-1',
+    categoria: 'Noticias',
+    video: 'https://www.tiktok.com/@ydlbolivia/video/7721914243435498804',
+    titulo: 'Título del video',
+    resumen: 'Una explicación corta.',
+    datos: [],
+    acciones: [],
+  },
   {
     id: 'convocatoria-cerrada',
     categoria: 'Noticias',
