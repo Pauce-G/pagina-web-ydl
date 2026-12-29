@@ -1,3 +1,4 @@
+import { reproductor } from './video-embed.js';
 import { html } from '../utils/dom.js';
 import { foto } from './foto.js';
 import { icono, svg } from './icons.js';
@@ -77,12 +78,16 @@ export const followTile = (cls = 's3') => html`<div class="bt mint ${cls}"><h3>S
 const SEDES = { 'La Paz': ['equipo-lpz', '20% 40%'], Cochabamba: ['voluntarios-cbba', '70% 40%'], 'Santa Cruz': ['equipo-ydl', '30% 55%'] };
 export const sedeTile = (nombre, texto, cls = 's4') => { const [imagen, pos] = SEDES[nombre] ?? ['dialogo-circulo', 'center']; return photoTile({ cls: `${cls} sede`, imagen, pos, eyebrow: 'Sede', titulo: nombre === 'La Paz' ? 'La Paz y El Alto' : nombre, texto, sizes: '(max-width: 960px) 100vw, 33vw' }); };
 
-export const newsTile = (n, cls = 's6') => html`<article class="bt line news-h ${cls}" data-cat="${n.categoria}">
-  ${n.flyer ? html`<div class="flyer"><img src="assets/img/flyers/${n.flyer}.jpg" alt="${n.alt}" width="${n.flyer === 'live-fellow' ? 900 : 524}" height="${n.flyer === 'live-fellow' ? 900 : 533}" loading="lazy" decoding="async"></div>` : ''}
+export const newsTile = (n, cls = 's6') => {
+  const v = n.video ? reproductor(n.video) : null;
+  // Si el enlace no se puede reproducir aquí, queda un botón para abrirlo.
+  const acciones = n.video && !v ? [...n.acciones, { texto: 'Ver video', url: n.video }] : n.acciones;
+  return html`<article class="bt line news-h ${cls}" data-cat="${n.categoria}">
+  ${v ? html`<div class="nh-video ${v.vertical ? 'vertical' : ''}"><iframe src="${v.src}" title="${n.titulo}" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>` : n.flyer ? html`<div class="flyer"><img src="assets/img/flyers/${n.flyer}.jpg" alt="${n.alt}" width="${n.flyer === 'live-fellow' ? 900 : 524}" height="${n.flyer === 'live-fellow' ? 900 : 533}" loading="lazy" decoding="async"></div>` : ''}
   <div class="nh-body"><span class="tag o">${n.categoria}</span><h3>${n.titulo}</h3><p>${n.resumen}</p>
     <ul class="facts">${n.datos.map((d) => html`<li>${svg(d.icono)}<span>${d.texto}</span></li>`)}</ul>
-    <div class="bt-actions">${n.acciones.map((a) => boton({ href: a.url, texto: a.texto, ghost: a.ghost }))}</div></div></article>`;
-
+    <div class="bt-actions">${acciones.map((a) => boton({ href: a.url, texto: a.texto, ghost: a.ghost }))}</div></div></article>`;
+};
 export const ctaTile = (imagen = 'estudio-noche', titulo = '¿Listo para dialogar y actuar?', texto = 'Revisa los requisitos y postula cuando se abra la convocatoria.') => html`<article class="bt photo cta s12">${foto(imagen, '', { sizes: '100vw' })}<h3>${titulo}</h3><p>${texto}</p><div class="bt-actions"><a class="btn light" href="#convocatorias">Ir a convocatorias</a><a class="btn ghost on-dark" href="#contacto">Escribirnos</a></div></article>`;
 
 export const labsTeaser = (labs, cls = 's5') => html`<article class="bt blue ${cls}"><span class="tag o">Programas</span><h3>3 laboratorios de diálogo</h3>

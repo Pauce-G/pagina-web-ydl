@@ -284,3 +284,8 @@ form.bt h3{font-size:1.6rem}
 .bt.directo .direct{margin-top:14px}.bt.directo .direct a{padding:16px 20px;font-size:1.1rem}
 .bt.directo .note{margin:14px 0 0;font-size:.88rem;color:#dbe6f8}.bt.directo .note a{color:#fff;text-decoration:underline}
 .bt.donde{min-height:0}
+/* Video dentro de una noticia */
+.nh-video{flex:none;width:clamp(240px,44%,420px);aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000}
+.nh-video.vertical{width:min(300px,45%);aspect-ratio:9/16}
+.nh-video iframe{display:block;width:100%;height:100%;border:0}
+@media (max-width:640px){.nh-video{width:100%}.nh-video.vertical{width:100%;max-width:325px;align-self:center}}
