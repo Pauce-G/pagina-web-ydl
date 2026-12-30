@@ -5,10 +5,13 @@ import { boton } from '../components/boton.js';
 import { organico } from '../modules/organico.js';
 
 export const title = 'Aliados';
-/* Para sumar un aliado, agrega una línea a esta lista. */
+
 const ALIADOS = [
   { nombre: 'Embajada de los Estados Unidos de América', rol: 'Financia el proyecto.', logo: 'funded-usa.png', cls: 's7' },
   { nombre: 'Inspira Alumni Bolivia', rol: 'Participa en el proyecto.', logo: 'funded-inspira.png', cls: 's5' },
+  { nombre: 'Universidad Católica Boliviana', rol: 'Aliado de YDL Bolivia.', logo: 'aliado-ucb.png', cls: 's4' },
+  { nombre: 'Aspire Institute', rol: 'Aliado de YDL Bolivia.', logo: 'aliado-aspire.png', cls: 's4' },
+  { nombre: 'UPB Internacionalización', rol: 'Aliado de YDL Bolivia.', logo: 'aliado-upb.png', cls: 's4' },
 ];
 
 export const render = () => html`${pageHero({ eyebrow: 'Aliados', titulo: 'Quiénes nos apoyan', lead: 'Las organizaciones que hacen posible YDL Bolivia.', imagen: 'equipo-ydl' })}

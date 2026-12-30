@@ -14,7 +14,7 @@ export const render = () => html`${pageHero({ eyebrow: 'Nuestro equipo', titulo:
   <div class="n-nav" role="group" aria-label="Filtrar por área">${['Todas', ...AREAS_RESUMEN.map((a) => a.nombre)].map((n, i) => html`<button type="button" data-area="${i ? n : ''}" aria-pressed="${i ? 'false' : 'true'}">${n}</button>`)}</div>
   ${AREAS_RESUMEN.map(({ nombre: area }) => html`<div class="og-area" data-de="${area}"><h3 class="og-area-t">${area}</h3>
   ${bento(PERSONAS.filter((p) => p.area === area).map((p) => html`<article class="bt line og-person s3">${cara(p)}<h3>${p.nombre || 'Por confirmar'}</h3><p><b>${p.cargo}</b></p><p>${p.detalle}</p></article>`), 'snug')}</div>`)}
-</section>
+</section><p class="og-center">${boton({ href: '#nosotros', texto: 'Volver a Nosotros' })}</p>
 </div>`;
 
 export function mount(root) {

@@ -25,6 +25,16 @@ export const NOTICIAS = [
     acciones: [{ texto: 'Ver en TikTok', url: 'https://www.tiktok.com/@ydlbolivia/video/7721914243435498804' }],
   },
   {
+    id: 'reconocimiento-aeif',
+    categoria: 'Noticias',
+    flyer: 'reconocimiento-aeif',
+    alt: 'Las heads de YDL Bolivia reciben el reconocimiento como proyecto ganador del AEIF',
+    titulo: '¡Un reconocimiento que nos llena de orgullo y emoción! 💙💚',
+    resumen: 'Hoy celebramos a nuestras heads, quienes recibieron un reconocimiento por este importante logro: ser uno de los proyectos ganadores del Alumni Engagement Innovation Fund (AEIF), un fondo del Departamento de Estado de los Estados Unidos que impulsa proyectos innovadores liderados por exbecarios de programas de intercambio, con impacto positivo en sus comunidades. ¡Esto recién comienza! 💙',
+    datos: [{ icono: 'flag', texto: 'Proyecto ganador AEIF' }],
+    acciones: [{ texto: 'Ver en instagram', url: 'https://www.instagram.com/p/DhRCZUapRWh/?utm_source=ig_web_copy_link&gwpx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==' }],
+  },
+  {
     id: 'en-vivo-fellow',
     categoria: 'Eventos',
     flyer: 'live-fellow',
