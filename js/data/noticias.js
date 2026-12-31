@@ -1,7 +1,17 @@
 export const CATEGORIAS = ['Todas', 'Noticias', 'Eventos'];
 
 export const NOTICIAS = [
-   {
+    {
+    id: 'voluntarias-del-mes-diciembre',
+    categoria: 'Noticias',
+    flyer: 'voluntarias-diciembre',
+    alt: 'Reconocimiento a las voluntarias destacadas del mes de YDL Bolivia',
+    titulo: 'Voluntarias destacadas del mes 💚',
+    resumen: 'Reconocemos a Salma, Micaela e Ivon Rodriguez. Desde cada una de sus áreas, han aportado su talento, ideas y dedicación para hacer crecer YDL Bolivia. ¡Gracias por ser parte de este equipo y construir con nosotros! 🙌',
+    datos: [ { icono: 'facebook', texto: 'Publicado en Facebook' },],
+    acciones:[{ texto: 'Ver en Facebook', url: 'https://www.facebook.com/share/p/1JqucF26zg/' }],
+  },
+  {
     id: 'navidad-2026',
     categoria: 'Noticias',
     flyer: 'navidad',
